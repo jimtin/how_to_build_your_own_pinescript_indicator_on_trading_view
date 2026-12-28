@@ -36,4 +36,15 @@ To follow along, replace your Episode 1 script in the Pine Editor with the compl
 - [Text and shapes](https://www.tradingview.com/pine-script-docs/visuals/text-and-shapes/) and [`plotchar()`](https://www.tradingview.com/pine-script-reference/v6/#fun_plotchar): how the arrows are drawn
 - [`input.float()`](https://www.tradingview.com/pine-script-reference/v6/#fun_input.float) and [`input.bool()`](https://www.tradingview.com/pine-script-reference/v6/#fun_input.bool): the two new settings
 
+## Episode 3 — How to add alerts to your TradingView indicator using Pine Script
+
+Both examples build on the Episode 2 indicator. They use the same two SMAs and wait for the candle to close before reporting a crossover. Turning off **Show Crossovers** hides the arrows and leaves alerts enabled.
+
+| Choose a complete script | What to select in TradingView | Code snippet |
+| --- | --- | --- |
+| [Separate alerts with `alertcondition()`](./Ep3:SMA_Alerts/sma-alertcondition.pine) | Select **Bullish SMA Crossover** or **Bearish SMA Crossover**. Create one alert per direction and choose **Once Per Bar Close**. | [Alert conditions](https://gist.github.com/jimtin/bccae0915a7b7727e802f15ca7e4e90b) |
+| [JSON messages with `alert()`](./Ep3:SMA_Alerts/sma-alert-json.pine) | Select **Any alert() function call** once for both directions. Each message includes direction, symbol, timeframe, closing price and both SMA values. | [JSON alert](https://gist.github.com/jimtin/7f1305874f3a577b8ef68431c11e52d4) |
+
+Copy **one** complete script into the Pine Editor, save it and select **Add to chart**. Open **Create Alert**, choose **My First SMA Indicator** under **Condition**, then select the option above. Choose how you want to be notified and click **Create**.
+
 © james16684
