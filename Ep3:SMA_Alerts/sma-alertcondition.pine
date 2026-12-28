@@ -1,6 +1,6 @@
 // How to Build Your Own TradingView Indicators in PineScript
-// Episode 3 — "How to Add Alerts to Your TradingView Indicator Using Pine Script" by AppnologyJames
-// Article URL: Coming soon
+// Episode 3 — "Never Miss a Signal: Build Your Own TradingView Alerts with Pine Script" by AppnologyJames
+// Article URL: https://appnologyjames.medium.com/never-miss-a-signal-build-your-own-tradingview-alerts-with-pine-script-ce12d90c12b2
 // Main GitHub repo: https://github.com/jimtin/how_to_build_your_own_pinescript_indicator_on_trading_view
 
 //@version=6
