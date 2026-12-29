@@ -75,4 +75,41 @@ The JSON version sends a message like this:
 - [`str.format()`](https://www.tradingview.com/pine-script-reference/v6/#fun_str.format): fills in the JSON message
 - [Pine Script alerts](https://www.tradingview.com/pine-script-docs/concepts/alerts/) and [Troubleshooting alerts](https://www.tradingview.com/pine-script-docs/faq/alerts/): how alerts work and what to check if one doesn't arrive
 
+## Episode 4 — How to send TradingView alerts anywhere (even your local computer) with webhooks
+
+[Read the tutorial on Medium by AppnologyJames](https://appnologyjames.medium.com/how-to-send-tradingview-alerts-anywhere-even-your-local-computer-with-webhooks-9329415e39b7) · [Open the four Python examples](./Ep4%3ATradingView_Webhooks/)
+
+Use the [Episode 3 JSON indicator](./Ep3:SMA_Alerts/sma-alert-json.pine) to send a crossover alert to a Python script on your computer. The four examples use only the Python standard library. Start with a local test before connecting TradingView.
+
+### Code in article order
+
+| Step | Python file | What it does | Gist |
+| --- | --- | --- | --- |
+| 1.2 | [`send_test_webhook.py`](./Ep4%3ATradingView_Webhooks/send_test_webhook.py) | Sends one sample USDJPY alert to port 15000. | [First sender](https://gist.github.com/jimtin/a319e1dc05c91950967371095a60a134) |
+| 1.2 | [`send_test_webhook_with_retries.py`](./Ep4%3ATradingView_Webhooks/send_test_webhook_with_retries.py) | Reports connection errors and tries up to three more ports after HTTP 403, 404 or 405. | [Retry sender](https://gist.github.com/jimtin/4a5f3b46658cbace48281cd9bad249f3) |
+| 1.3 | [`webhook_receiver.py`](./Ep4%3ATradingView_Webhooks/webhook_receiver.py) | Receives JSON at `/webhook`, prints the alert and returns it to the sender. | [Receiver](https://gist.github.com/jimtin/52a3a7bb9d9447459fadc923ac30bf02) |
+| 2.3 | [`send_test_webhook_with_cloudflare.py`](./Ep4%3ATradingView_Webhooks/send_test_webhook_with_cloudflare.py) | Accepts an HTTPS tunnel URL. Press Enter to keep testing locally. | [Tunnel sender](https://gist.github.com/jimtin/5292c2ff51b10978063f0958d1287be6) |
+
+### Try it locally
+
+Open two terminals in [the Episode 4 folder](./Ep4%3ATradingView_Webhooks/). In the first, run `python3 webhook_receiver.py`. In the second, run `python3 send_test_webhook_with_retries.py`. Both terminals should display the same message.
+
+```text
+Bullish alert for USDJPY at a price of 152.350 received
+```
+
+The receiver uses `127.0.0.1:15000`. A refused connection stops the sender. An HTTP error can mean another service answered, so use only the sample data when testing retries. If port 15000 is busy, free it before starting this receiver.
+
+### Try a temporary tunnel
+
+With the receiver running, start a [Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) in a separate terminal.
+
+```sh
+cloudflared tunnel --url http://127.0.0.1:15000
+```
+
+Run `python3 send_test_webhook_with_cloudflare.py` and paste your tunnel's HTTPS URL at the prompt. The script adds `/webhook` for you. For the [TradingView webhook](https://www.tradingview.com/support/solutions/43000529348-how-to-configure-webhook-alerts/), choose **Any alert() function call** and enter the full URL including `/webhook` under **Notifications → Webhook URL**.
+
+**For short demonstrations only.** Anyone with the tunnel URL can send messages. The receiver trusts incoming JSON and does not authenticate senders or limit request sizes. Use sample data, keep the URL private and stop the tunnel with Ctrl+C when you finish. Leave credentials and trade execution out of this demo.
+
 © james16684
