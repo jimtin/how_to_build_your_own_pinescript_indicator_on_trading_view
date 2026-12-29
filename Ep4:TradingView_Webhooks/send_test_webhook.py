@@ -1,6 +1,6 @@
 # How to Build Your Own TradingView Indicators in PineScript
-# Episode 4 — "Build a Simple Webhook Receiver With Python" by AppnologyJames
-# Article URL: Coming soon
+# Episode 4 — "How To Send TradingView Alerts Anywhere (Even Your Local Computer) With Webhooks" by AppnologyJames
+# Article URL: https://appnologyjames.medium.com/how-to-send-tradingview-alerts-anywhere-even-your-local-computer-with-webhooks-9329415e39b7
 # Main GitHub repo: https://github.com/jimtin/how_to_build_your_own_pinescript_indicator_on_trading_view
 
 import json
