@@ -77,6 +77,8 @@ The JSON version sends a message like this:
 
 ## Episode 4 — How to send TradingView alerts anywhere (even your local computer) with webhooks
 
+[Read the tutorial on Medium by AppnologyJames](https://appnologyjames.medium.com/how-to-send-tradingview-alerts-anywhere-even-your-local-computer-with-webhooks-9329415e39b7) · [Open the four Python examples](./Ep4%3ATradingView_Webhooks/)
+
 Use the [Episode 3 JSON indicator](./Ep3:SMA_Alerts/sma-alert-json.pine) to send a crossover alert to a Python script on your computer. The four examples use only the Python standard library. Start with a local test before connecting TradingView.
 
 ### Code in article order
