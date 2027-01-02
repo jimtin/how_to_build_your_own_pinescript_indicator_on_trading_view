@@ -1,0 +1,22 @@
+# How to Build Your Own TradingView Indicators in PineScript
+# Episode 5 — "Build a Rust Receiver" by AppnologyJames
+# Article URL: https://appnologyjames.medium.com/upgrade-your-trading-with-tradingview-and-ai-integration-advanced-webhooks-pt-1-a95c896d2c68
+# Main GitHub repo: https://github.com/jimtin/how_to_build_your_own_pinescript_indicator_on_trading_view
+
+# Save this file in the project root and main.rs in src/main.rs.
+# Set WEBHOOK_PORT and WEBHOOK_SECRET in ../.env beside webhook_tester.py.
+# Keep .env private. Run cargo run from rust_receiver/.
+
+[package]
+name = "rust_receiver"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.93"
+publish = false
+
+[dependencies]
+axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "tokio"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+subtle = "2.6.1"
+tokio = { version = "1.55.1", features = ["macros", "net", "rt-multi-thread"] }
