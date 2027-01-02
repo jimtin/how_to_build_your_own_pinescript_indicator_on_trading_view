@@ -2,7 +2,7 @@
 
 How do you catch a moving average crossover without watching your chart all day?
 
-In this TradeOxy series for beginners, we’ll build one TradingView indicator over four episodes. We’ll start with two moving averages in Pine Script v6. By the end, TradingView will send the details of each crossover to a Python script on your computer.
+In this TradeOxy series for beginners, we’ll build a TradingView indicator with two moving averages in Pine Script v6. We’ll send crossover alerts to Python, then use Rust to check that incoming alerts carry a shared secret.
 
 ## Episode 1 · Build your first SMA indicator
 
@@ -31,5 +31,11 @@ Bullish alert for USDJPY at a price of 152.350 received
 ```
 
 [Read Episode 4 on Medium](https://appnologyjames.medium.com/how-to-send-tradingview-alerts-anywhere-even-your-local-computer-with-webhooks-9329415e39b7) · [Get the Python receiver](./Ep4%3ATradingView_Webhooks/webhook_receiver.py) · [Test the webhook](./Ep4%3ATradingView_Webhooks/)
+
+## Episode 5 · Advanced Webhooks, Part 1
+
+Run one Python command to build and start a local Rust receiver. The tester times a valid alert, then checks that the receiver rejects missing or incorrect secrets and malformed JSON.
+
+[Read Episode 5 on Medium](https://appnologyjames.medium.com/upgrade-your-trading-with-tradingview-and-ai-integration-advanced-webhooks-pt-1-a95c896d2c68) · [Run the example](./Ep5_Advanced_Webhooks_Pt_1/) · [Get the orchestrator](./Ep5_Advanced_Webhooks_Pt_1/orchestrator.py) · [Get the Rust receiver](./Ep5_Advanced_Webhooks_Pt_1/rust_receiver/src/main.rs)
 
 © james16684
